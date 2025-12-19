@@ -1,0 +1,396 @@
+/* --- GLOBAL RESET/BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open Sans', sans-serif; 
+}
+
+/* --- VARIABLES --- */
+:root {
+    --accent-gold: #D4AF37; 
+    --text-light: #fff;
+    --text-dark: #333;
+    --header-bg: rgba(0, 0, 0, 0.4);
+    --footer-bg: #222;
+    --footer-text-color: #bbb;
+    --btn-secondary-base: #A68D6A; 
+    --btn-secondary-hover: #8C7557;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 💻 DESKTOP STYLES (Default)                  */
+/* -------------------------------------------------------------------------- */
+
+/* HERO SECTION LAYOUT */
+.hero-section {
+    position: relative; 
+    width: 100%;
+    height: 100vh; 
+    color: var(--text-light);
+    overflow: hidden;
+}
+
+/* BACKGROUND IMAGE AND OVERLAY */
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-image: url('../images/hero_img.png'); 
+    background-size: cover; 
+    background-position: center center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.2); 
+}
+
+/* HEADER AND NAVIGATION */
+.main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 20px 50px; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    background: var(--header-bg);
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex; 
+    gap: 30px; 
+}
+
+/* NAVIGATION LINKS STYLING (Fixed font size) */
+.main-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.95rem; /* Corrected font size */
+    padding: 10px 0;
+    transition: color 0.3s, border-bottom 0.3s; /* Transition for hover effect */
+    text-transform: uppercase; 
+}
+
+/* NEW: Hover effect for all links */
+.main-nav a:hover:not(.active) {
+    color: var(--accent-gold); 
+    border-bottom: 2px solid var(--accent-gold); 
+}
+
+.main-nav a.active {
+    color: var(--accent-gold);
+    border-bottom: 2px solid var(--accent-gold); 
+}
+
+/* --- DROPDOWN MENU STYLES --- */
+
+.main-nav .dropdown-parent {
+    position: relative; /* Container for absolute dropdown */
+}
+
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%); 
+    background: #222;
+    padding: 10px 0;
+    min-width: 200px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    
+    /* Hiding mechanism */
+    display: none; 
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.dropdown-menu li a {
+    color: var(--text-light);
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block; 
+    text-align: left;
+    white-space: nowrap; 
+    font-size: 0.9rem;
+    border-bottom: none !important; /* Override main nav border */
+}
+
+.dropdown-menu li a:hover {
+    background: var(--accent-gold); 
+    color: var(--text-dark); 
+}
+
+/* Functionality: Show on Hover */
+.main-nav .dropdown-parent:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+}
+
+.dropdown-parent:hover .dropdown-toggle {
+     color: var(--accent-gold); /* Highlight the parent link when the menu is open */
+}
+
+
+/* HERO CONTENT (Desktop Centering) */
+.hero-content {
+    position: absolute;
+    top: 55%; 
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    z-index: 5; 
+    text-align: center;
+    width: 90%; 
+    max-width: 1000px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif; 
+    font-size: 4.5rem; 
+    font-weight: 700; 
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    font-weight: 300; 
+    margin-bottom: 50px;
+}
+
+/* CTA BUTTONS */
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 14px 30px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid var(--text-light); 
+    color: var(--text-light);
+    transition: all 0.3s ease; 
+}
+
+/* Primary Button (Explore Collections) - Transparent base */
+.btn-primary {
+    background: transparent;
+}
+
+/* Secondary Button (Begin Your Project) - Opaque base */
+.btn-secondary {
+    background: var(--btn-secondary-base); 
+    color: var(--text-dark);
+    border-color: var(--btn-secondary-base);
+    font-weight: 600;
+}
+
+/* Hover Effects */
+.btn-primary:hover {
+    background: var(--accent-gold); 
+    color: var(--text-dark); 
+    border-color: var(--accent-gold); 
+}
+
+.btn-secondary:hover {
+    background: var(--btn-secondary-hover);
+    color: var(--text-light);
+    border-color: var(--btn-secondary-hover);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* ⬇️ FOOTER STYLES (Below the Hero Section)      */
+/* -------------------------------------------------------------------------- */
+.main-footer {
+    background: var(--footer-bg);
+    color: var(--footer-text-color);
+    padding: 60px 50px; 
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; 
+    max-width: 1200px; 
+    margin: 0 auto;
+    gap: 40px; 
+}
+
+.footer-column {
+    flex: 1; 
+    min-width: 250px; 
+}
+
+.footer-column h3 {
+    color: var(--text-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.footer-column p {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: var(--footer-text-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--accent-gold);
+}
+
+.quick-links ul {
+    list-style: none;
+}
+
+.quick-links li {
+    margin-bottom: 10px;
+}
+
+.quick-links a {
+    display: block; 
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: var(--text-light); 
+    font-size: 1.4rem;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--accent-gold);
+}
+
+.service-note {
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 📱 MOBILE MEDIA QUERIES (Responsiveness)          */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    /* Header adjustments */
+    .main-header {
+        padding: 15px 20px;
+        flex-direction: column; 
+    }
+
+    .logo-text {
+        font-size: 1.5rem;
+    }
+    
+    .main-nav ul {
+        gap: 15px; 
+        margin-top: 10px;
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+    
+    .main-nav a {
+        font-size: 0.85rem;
+        padding: 5px 0;
+    }
+
+    /* Dropdown adjustment for mobile: make it full width */
+    .dropdown-menu {
+        position: relative; /* Change from absolute for stacking */
+        transform: none;
+        left: 0;
+        width: 100%;
+        text-align: center;
+    }
+    .dropdown-menu li a {
+        padding: 10px 0;
+        text-align: center;
+    }
+    .main-nav .dropdown-parent:hover .dropdown-menu {
+         /* Mobile dropdowns often remain open after the tap/click, but for hover, this is fine */
+    }
+
+    /* Hero Content adjustments */
+    .hero-content h1 {
+        font-size: 2.5rem; 
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        gap: 15px;
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 12px 20px;
+        width: 100%; 
+    }
+
+    /* Footer adjustments for mobile */
+    .main-footer {
+        padding: 40px 20px; 
+    }
+
+    .footer-container {
+        flex-direction: column; 
+        gap: 30px; 
+    }
+
+    .footer-column {
+        min-width: unset; 
+        text-align: center; 
+    }
+
+    .social-icons {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .social-icons a {
+        margin: 0 10px; 
+    }
+}

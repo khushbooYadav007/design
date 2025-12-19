@@ -1,0 +1,283 @@
+/*
+|--------------------------------------------------------------------------
+| File: css/feedback.css
+| Purpose: Styling for the Client Feedback Form page.
+|--------------------------------------------------------------------------
+*/
+
+/* ⚙️ GLOBAL & UTILITIES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open Sans', sans-serif;
+}
+
+:root {
+    /* Color Palette (Inherited) */
+    --accent-gold: #D4AF37;
+    --text-light: #fff;
+    --text-dark: #333;
+    --header-bg: rgba(0, 0, 0, 0.4);
+    --form-border: #ccc;
+    --form-bg: #fdfdfd;
+    --star-color: #FFC700;
+}
+
+/* 🗺️ HERO SECTION */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 35vh; /* Reduced height for a form page */
+    color: var(--text-light);
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+    background-image: url('../images/hero_img.png'); 
+    background-size: cover; background-position: center center;
+}
+
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content-phase {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 5; text-align: center; width: 90%; max-width: 900px;
+}
+
+.hero-content-phase h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero-content-phase p {
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+/* 🧭 NAVBAR (Using standard styles from previous files) */
+.main-header {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    z-index: 10;
+    padding: 20px 50px; 
+    display: flex;
+     justify-content: space-between; 
+     align-items: center;
+    background: var(--header-bg);
+}
+.logo-text { 
+	font-family: 'Playfair Display', serif; 
+	font-size: 1.8rem; 
+	font-weight: 700;
+	 }
+.main-nav ul { 
+	list-style: none; 
+	display: flex; 
+	gap: 30px; }
+.main-nav a {
+    color: var(--text-light);
+     text-decoration: none;
+      font-size: 1.9rem;
+    padding: 10px 0;
+     text-transform: uppercase;
+      transition: .3s;
+}
+.main-nav a:hover:not(.active) { 
+	color: var(--accent-gold); 
+	border-bottom: 2px solid var(--accent-gold); 
+	}
+.main-nav a.active { 
+	color: var(--accent-gold);
+	 border-bottom: 2px solid var(--accent-gold);
+	  }
+.dropdown-parent {
+	position: relative;
+	 }
+.dropdown-menu {
+    list-style: none; 
+    position: absolute; 
+    top: 100%; 
+    left: 50%; 
+    transform: translateX(-50%);
+    background: #222;
+     padding: 10px 0; 
+     min-width: 200px; 
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    display: none; 
+    opacity: 0;
+     transition: .3s;
+}
+.dropdown-menu li a {
+	color: var(--text-light); 
+	padding: 10px 15px; 
+	display: block; font-size: .9rem; }
+.dropdown-menu li a:hover { background: var(--accent-gold); color: var(--text-dark); }
+.dropdown-parent:hover .dropdown-menu { display: block; opacity: 1; }
+.dropdown-parent:hover .dropdown-toggle { color: var(--accent-gold); }
+
+
+/* 📝 FEEDBACK FORM LAYOUT */
+.feedback-form-section {
+    padding: 80px 20px;
+    background: var(--form-bg);
+    display: flex;
+    justify-content: center;
+}
+
+.form-wrapper {
+    max-width: 700px;
+    width: 100%;
+    padding: 40px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-intro {
+    font-size: 1rem;
+    color: #666;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Form Styling */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+input[type="text"], 
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--form-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background: #f8f8f8;
+}
+
+input[type="text"]:focus, 
+textarea:focus {
+    border-color: var(--accent-gold);
+    outline: none;
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+textarea {
+    resize: vertical; /* User can resize vertically */
+}
+
+/* Rating Stars Styling */
+.rating-stars {
+    direction: rtl; /* Flip direction for CSS star order */
+    font-size: 0; /* Hide spaces */
+    display: inline-block;
+}
+
+.rating-stars > input {
+    display: none;
+}
+
+.rating-stars > label {
+    font-size: 2rem;
+    color: var(--form-border); /* Default star color (grey) */
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+/* Star coloring logic */
+.rating-stars > input:checked ~ label {
+    color: var(--star-color);
+}
+
+.rating-stars > input:checked ~ label:before {
+    content: "\f005"; /* Ensure filled star icon */
+}
+
+.rating-stars > label:hover,
+.rating-stars > label:hover ~ label {
+    color: var(--star-color);
+}
+
+/* Image Upload Specifics */
+.file-upload-group input[type="file"] {
+    border: 1px dashed var(--form-border);
+    padding: 10px;
+    background: #f8f8f8;
+}
+
+.file-help {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* Submit Button (CTA style) */
+.cta-btn {
+    display: inline-block;
+    background: var(--accent-gold);
+    color: #000;
+    padding: 14px 35px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.cta-btn:hover {
+    background: var(--btn-secondary-base); /* Slightly darker gold/bronze hover */
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .main-header { padding: 20px; }
+    .main-nav { display: none; }
+    
+    .form-wrapper {
+        padding: 25px;
+    }
+    
+    .hero-content-phase h1 { font-size: 2.2rem; }
+    
+    .rating-stars > label {
+        font-size: 1.5rem;
+    }
+}

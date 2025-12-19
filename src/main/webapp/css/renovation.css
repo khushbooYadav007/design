@@ -1,0 +1,272 @@
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+    background: #fff;
+    overflow-x: hidden;
+}
+
+/* ------------------------------------------------------------------- */
+/* 🛠️ HEADER (UPDATED FOR NEW DESIGN)                                   */
+/* ------------------------------------------------------------------- */
+.main-header {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.45); 
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.9rem;
+    text-transform: uppercase;
+    padding: 10px 0;
+    transition: color 0.3s;
+}
+.main-nav a:hover,
+.main-nav a.active {
+    color: #D4AF37;
+    border-bottom: none; 
+}
+
+/* Dropdown */
+.dropdown-parent {
+    position: relative;
+}
+.dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 100%;
+    right: 0; 
+    left: auto; 
+    background: #333; 
+    padding: 5px 0; 
+    min-width: 150px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+    transition: opacity 0.3s, visibility 0.3s;
+}
+.dropdown-menu li a {
+    display: block;
+    padding: 8px 15px; 
+    color: #fff;
+    text-align: left;
+    font-size: 0.9rem; 
+}
+.dropdown-menu li a:hover {
+    background: #D4AF37;
+    color: #333;
+}
+.dropdown-parent:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+}
+.dropdown-menu a.active {
+    background: #D4AF37; 
+    color: #333; 
+}
+
+
+/* ------------------------------------------------------------------- */
+/* 🛠️ HERO SECTION (UPDATED HEIGHT & PLACEMENT)                        */
+/* ------------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 110vh; 
+    color: #fff;
+    display: flex;
+    align-items: flex-start; 
+    justify-content: center;
+    padding-top: 20vh; 
+    text-align: center;
+    overflow: hidden; 
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/reno_back.png') center center / cover no-repeat;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 900px;
+    padding: 0 20px;
+    margin-top: 0; 
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #f5f5f5;
+}
+
+
+/* ------------------------------------------------------------------- */
+/* 🛠️ PROCESS SECTION (UPDATED PLACEMENT AND CARDS)                   */
+/* ------------------------------------------------------------------- */
+
+.process {
+    text-align: center;
+    padding: 0 10% 80px; 
+    background: none; 
+    position: relative;
+    z-index: 10;
+    margin-top: -55vh; 
+}
+
+.process h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; 
+    margin-bottom: 40px;
+    color: #fff;
+}
+
+.process-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px; 
+    padding-bottom: 80px; 
+}
+
+.card-link {
+    text-decoration: none; /* Applied to the overall link */
+    color: inherit; 
+}
+
+.card {
+    background: #fff;
+    border-radius: 4px; 
+    padding: 30px 20px; 
+    width: 320px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+    transition: all 0.3s ease;
+    min-height: 250px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    cursor: pointer;
+}
+
+/* NEW HOVER EFFECT: Lift the card when the link is hovered */
+.card-link:hover .card {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* Stronger shadow */
+    transform: translateY(-8px); /* Lift the card up */
+}
+
+.icon {
+    font-size: 2rem;
+    color: #333; 
+    margin-bottom: 25px;
+}
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #333;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none !important; /* Secondary safeguard */
+}
+
+/* FINAL FIX FOR UNDERLINE & COLOR (Paragraph text inside the link) */
+.card-link p {
+    text-decoration: none !important; /* CRITICAL FIX: Removes the blue underline */
+    color: #666 !important; /* Ensures the paragraph text remains dark gray */
+    font-size: 0.85rem; 
+    line-height: 1.6;
+}
+
+/* ------------------------------------------------------------------- */
+/* 🛠️ CTA SECTION (UPDATED BACKGROUND AND STRUCTURE)                  */
+/* ------------------------------------------------------------------- */
+.cta {
+    background: #fcf8f0; 
+    text-align: center;
+    padding: 50px 20px; 
+    position: relative;
+    z-index: 15; 
+    border-top: 1px solid #f0f0f0; 
+}
+.cta p {
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* Moved original specific p rule here, but the new fix is above and better */
+/* .card-link p {
+    text-decoration: none !important; 
+    color: #666; 
+} */
+
+.cta-btn {
+    background: #bfa76f;
+    color: #fff;
+    padding: 12px 30px; 
+    border-radius: 0; 
+    text-decoration: none;
+    font-weight: 400; 
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+.cta-btn:hover {
+    background: #a18b56;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    /* ... (keep responsive styles as they were) ... */
+}
